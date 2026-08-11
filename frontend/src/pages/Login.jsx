@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Mail, Lock, LogIn, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import './Auth.css';
@@ -10,7 +10,16 @@ export default function Login() {
     const [isLoading, setIsLoading] = useState(false);
 
     const navigate = useNavigate();
-    const { loginServer, user } = useAuth(); // getting real server login and user state
+    const location = useLocation();
+    const { loginServer, user } = useAuth();
+
+    // Show session-expired message if redirected by the 401 interceptor
+    useEffect(() => {
+        const params = new URLSearchParams(location.search);
+        if (params.get('expired') === '1') {
+            setErrorMsg('Your session has expired. Please log in again.');
+        }
+    }, [location.search]);
 
     // Redirect if already logged in
     React.useEffect(() => {

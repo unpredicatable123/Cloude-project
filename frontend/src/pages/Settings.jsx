@@ -54,12 +54,14 @@ export default function Settings() {
                     >
                         <Lock size={18} /> Security & Password
                     </button>
-                    <button
-                        className={`settings-tab ${activeTab === 'payout' ? 'active' : ''}`}
-                        onClick={() => setActiveTab('payout')}
-                    >
-                        <CreditCard size={18} /> Payout Methods
-                    </button>
+                    {user?.role === 'instructor' && (
+                        <button
+                            className={`settings-tab ${activeTab === 'payout' ? 'active' : ''}`}
+                            onClick={() => setActiveTab('payout')}
+                        >
+                            <CreditCard size={18} /> Payout Methods
+                        </button>
+                    )}
                     <button
                         className={`settings-tab ${activeTab === 'notifications' ? 'active' : ''}`}
                         onClick={() => setActiveTab('notifications')}

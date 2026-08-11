@@ -18,4 +18,23 @@ api.interceptors.request.use(
     }
 );
 
+// Interceptor to handle 401 (expired / invalid token) globally
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if (error.response && error.response.status === 401) {
+            // Only redirect if there was a token (i.e. the session expired)
+            const token = localStorage.getItem('token');
+            if (token) {
+                localStorage.removeItem('token');
+                // Avoid redirect loop if already on login page
+                if (!window.location.pathname.includes('/login')) {
+                    window.location.href = '/login?expired=1';
+                }
+            }
+        }
+        return Promise.reject(error);
+    }
+);
+
 export default api;
